@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golden Screen Cinema</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Link to CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo"><a href="#">🎬 Golden Screen</a></div>
+    <div>
+      <a href="#">Home</a>
+      <a href="#">Movies</a>
+      <a href="#">Booking</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <input type="text" placeholder="Search for movies...">
+    <button>🔍</button>
+  </div>
+
+  <!-- Cinema Title -->
+  <h1 class="cinema-name">Welcome to Golden Screen Cinema</h1>
+
+  <!-- Posters -->
+  <div class="poster-container">
+    <div class="poster">
+      <img src="C:\Users\AUGUSTINE JOSEPH\OneDrive - Politeknik Kuching Sarawak\WICKED MOVIE WEBSITE\images\6208736824415864549.jpg" alt="Wicked Poster">
+      <p class="poster-title">WICKED</p>
+      <button onclick="openBooking('Avengers: Endgame')">Book Now</button>
+    </div>
+
+    <div class="poster">
+      <img src="C:\Users\AUGUSTINE JOSEPH\OneDrive - Politeknik Kuching Sarawak\WICKED MOVIE WEBSITE\images\6208736824415864548.jpg" alt="Wicked Poster">
+      <p class="poster-title">WICKED 2: FOR GOOD</p>
+      <button onclick="openBooking('The Lion King')">Book Now</button>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeBooking()">✖</span>
+      <h2 id="movieTitle">Book Your Tickets</h2>
+      <form>
+        <label for="name">Name:</label>
+        <input type="text" id="name" placeholder="Your Name" required>
+
+        <label for="seats">Seats:</label>
+        <input type="number" id="seats" min="1" max="10" required>
+
+        <button type="submit" class="confirm-btn">Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    function openBooking(movie) {
+      document.getElementById("movieTitle").innerText = "Book Tickets for " + movie;
+      document.getElementById("bookingModal").style.display = "flex";
+    }
+
+    function closeBooking() {
+      document.getElementById("bookingModal").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
